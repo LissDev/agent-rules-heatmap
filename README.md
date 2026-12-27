@@ -42,20 +42,33 @@ If PowerShell script execution is restricted, call the bundled runtime directly.
 
 ## Connect a project
 
-Run these commands from the project directory or pass `--project <dir>`. Choose `--mode manual` for explicit reporting. Use `--agent codex` or `--agent pi` to install the project-local skill. Invoke it with `$heatmap-report` in Codex or `/skill:heatmap-report` in Pi. Omit `--agent` on a first connection for CLI-only reporting.
+Run the commands from the project directory or pass `--project <dir>`.
+
+### Manual mode
+
+Start a report when you need one. Run `usage start` in the terminal or invoke the project skill with `$heatmap-report` in Codex or `/skill:heatmap-report` in Pi.
 
 ```sh
-agent-rules-heatmap connect --mode manual --agent codex
-agent-rules-heatmap status
+agent-rules-heatmap connect --mode manual
 ```
 
-Use `--mode auto` to register project-local Codex hooks or the Pi extension and supply reporting instructions during eligible turns. Repeat `--agent` to connect both. Review and trust the local registration in your harness, then start a session in the project.
+### Automatic mode
+
+Codex and Pi can start reports automatically. Select one with `--client codex` or `--client pi`, or repeat `--client` to connect both. Review and approve the project integration in the client before starting a session.
 
 ```sh
-agent-rules-heatmap connect --mode auto --agent codex --agent pi --file ../shared/AGENTS.md --file ../shared/review/SKILL.md
+agent-rules-heatmap connect --mode auto --client codex
 ```
 
-The root `AGENTS.md` and project `.agents/skills/**/SKILL.md` are discovered when present. Repeat `--file` for additional Markdown sources, including files outside the project. The tool stores selected source snapshots in the project database.
+> *NOTE: After upgrading, run `connect` again for each automatically connected project. This replaces Agent Rules Heatmap's hooks and preserves other project hooks. Start a new client session to load the updated integration.*
+
+### Additional files
+
+Both modes include the project's `AGENTS.md` and `.agents/skills/**/SKILL.md` by default. Use `--file` to add a Markdown file, including a file outside the project. Repeat it for each additional file.
+
+```sh
+agent-rules-heatmap connect --mode manual --file ../shared/AGENTS.md --file ../shared/review/SKILL.md
+```
 
 ## Record actions from the CLI
 
@@ -77,7 +90,9 @@ agent-rules-heatmap view
 agent-rules-heatmap report --out report.html
 ```
 
-`view` serves the map on loopback and refreshes it as events arrive. Use `view --no-open` to print the local URL and open it yourself. Run `report` again after new events to update a standalone export. The report opens in English and offers Russian through its Language control. For a demo with synthetic data, run `agent-rules-heatmap demo --out out/demo` and open `out/demo/report.html`.
+`view` serves the map on loopback and refreshes it as events arrive. Use `view --no-open` to print the local URL. Run `report` again after new events to update an export. The report opens in English and offers Russian through its Language control.
+
+`agent-rules-heatmap demo --out out/demo` replays bundled sample runs with synthetic rules and skills. Open `out/demo/report.html` to explore the map and its evidence.
 
 An MCP client can launch the CLI over stdio with the arguments `mcp --db /absolute/path/to/project/.agent-rules-heatmap/events.sqlite`. This read-only mode provides `map_summary`, `rule_evidence`, and `compare_runs`. Point the client at the installed CLI command. On Windows, use `runtime/node.exe` as the executable and pass the full path to `src/cli.mjs` as the first argument.
 
