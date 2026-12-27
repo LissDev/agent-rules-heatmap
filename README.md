@@ -34,6 +34,12 @@ Substitute your downloaded filename. Move the entire extracted directory if need
 
 Windows also includes `agent-rules-heatmap.cmd` for Command Prompt. Use the `.ps1` launcher in PowerShell to preserve quotes in action descriptions.
 
+If PowerShell script execution is restricted, call the bundled runtime directly.
+
+```powershell
+& "$HOME\agent-rules-heatmap\runtime\node.exe" "$HOME\agent-rules-heatmap\src\cli.mjs" --version
+```
+
 ## Connect a project
 
 Run these commands from the project directory or pass `--project <dir>`. Choose `--mode manual` for explicit reporting. Use `--agent codex` or `--agent pi` to install the project-local skill. Invoke it with `$heatmap-report` in Codex or `/skill:heatmap-report` in Pi. Omit `--agent` on a first connection for CLI-only reporting.
