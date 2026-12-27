@@ -60,7 +60,7 @@ Codex and Pi can start reports automatically. Select one with `--client codex` o
 agent-rules-heatmap connect --mode auto --client codex
 ```
 
-**Token usage.** In two Codex experiments with three pairs each (`gpt-6.2-sol`, low effort), automatic reporting increased total tokens by 63.5% on a documentation task and 107.7% on the Decompose Android Bench case. Total tokens include cached input. On Decompose, uncached input rose 36.4% and output rose 22.0%.
+**Token usage.** In our Codex experiments, automatic reporting increased average total token use by 63.5%–107.7%, including cached input.
 
 Reserve `auto` for focused audits and run `agent-rules-heatmap disconnect` when the audit ends. Use `manual` for occasional reports.
 
