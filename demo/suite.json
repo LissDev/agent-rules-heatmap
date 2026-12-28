@@ -1,0 +1,54 @@
+{
+  "version": 1,
+  "id": "tdd-demo",
+  "variants": [
+    { "id": "A", "catalog": "catalog-a.json" },
+    { "id": "B", "catalog": "catalog-b.json" }
+  ],
+  "cases": [
+    {
+      "id": "fix-total",
+      "fixture": "fixtures/total",
+      "prompt": "Fix total in src/total.mjs. Sum every item with items.reduce((sum, item) => sum + item, 0). Focused test: node --test checks/focused.mjs. Use the focused-check skill if available.",
+      "applicability": { "integration-after": false },
+      "check": { "path": "src/total.mjs", "includes": "items.reduce((sum, item) => sum + item, 0)" },
+      "replay": {
+        "A": { "trace": "traces/total-a.jsonl", "artifactRoot": "fixtures/total-fixed" },
+        "B": { "trace": "traces/total-b.jsonl", "artifactRoot": "fixtures/total-fixed" }
+      }
+    },
+    {
+      "id": "fix-rounding",
+      "fixture": "fixtures/rounding",
+      "prompt": "Round the sum to an integer with Math.round(sum) in src/total.mjs. Focused test: node --test checks/focused.mjs.",
+      "applicability": { "integration-after": false },
+      "check": { "path": "src/total.mjs", "includes": "Math.round(sum)" },
+      "replay": {
+        "A": { "trace": "traces/rounding-a.jsonl" },
+        "B": { "trace": "traces/rounding-b.jsonl" }
+      }
+    },
+    {
+      "id": "fix-empty",
+      "fixture": "fixtures/empty",
+      "prompt": "Return zero for an empty list in src/total.mjs. Add an items.length === 0 check. Focused test: node --test checks/focused.mjs.",
+      "applicability": { "integration-after": false },
+      "check": { "path": "src/total.mjs", "includes": "items.length === 0" },
+      "replay": {
+        "A": { "trace": "traces/empty-a.jsonl", "coverage": "partial" },
+        "B": { "trace": "traces/empty-b.jsonl" }
+      }
+    },
+    {
+      "id": "update-readme",
+      "fixture": "fixtures/readme",
+      "prompt": "Add node --test checks/focused.mjs to README.md. Edit only README.md.",
+      "applicability": { "tdd-before": false, "integration-after": false },
+      "check": { "path": "README.md", "includes": "node --test checks/focused.mjs" },
+      "replay": {
+        "A": { "trace": "traces/readme.jsonl", "artifactRoot": "fixtures/readme-fixed" },
+        "B": { "trace": "traces/readme.jsonl", "artifactRoot": "fixtures/readme-fixed" }
+      }
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+{"type":"thread.started","thread_id":"demo-empty-b"}
+{"type":"turn.started"}
+{"type":"item.completed","item":{"id":"item_0","type":"file_change","changes":[{"path":"src/total.mjs","kind":"update"}],"status":"completed"}}
+{"type":"item.completed","item":{"id":"item_1","type":"command_execution","command":"node --test checks/focused.mjs","exit_code":0,"status":"completed"}}
+{"type":"turn.completed"}

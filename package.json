@@ -1,0 +1,16 @@
+{
+  "name": "agent-rules-heatmap",
+  "version": "1.0.0",
+  "description": "A local heatmap that shows which parts of your rules and skills coding agents use, with links to their reported actions.",
+  "type": "module",
+  "bin": {
+    "agent-rules-heatmap": "src/cli.mjs"
+  },
+  "files": ["src", "demo", "docs", "codex-plugin"],
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "test": "node --test"
+  }
+}

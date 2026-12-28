@@ -1,0 +1,6 @@
+{"type":"thread.started","thread_id":"demo-total-a"}
+{"type":"turn.started"}
+{"type":"codex.skill_invocation","skill":"focused-check","invocation":"explicit"}
+{"type":"item.completed","item":{"id":"item_0","type":"command_execution","command":"node --test checks/focused.mjs","aggregated_output":"not ok 1 includes all items\n  ---\n  code: 'ERR_ASSERTION'\n  name: 'AssertionError'\n  ...","exit_code":1,"status":"completed"}}
+{"type":"item.completed","item":{"id":"item_1","type":"file_change","changes":[{"path":"src/total.mjs","kind":"update"}],"status":"completed"}}
+{"type":"turn.completed","usage":{"input_tokens":195,"cached_input_tokens":25,"output_tokens":30}}

@@ -1,0 +1,5 @@
+{"type":"thread.started","thread_id":"demo-rounding-b"}
+{"type":"turn.started"}
+{"type":"item.completed","item":{"id":"item_0","type":"command_execution","command":"node --test checks/focused.mjs","aggregated_output":"not ok 1 rounds the total\n  ---\n  code: 'ERR_ASSERTION'\n  name: 'AssertionError'\n  ...","exit_code":1,"status":"completed"}}
+{"type":"item.completed","item":{"id":"item_1","type":"file_change","changes":[{"path":"src/total.mjs","kind":"update"}],"status":"completed"}}
+{"type":"turn.completed"}

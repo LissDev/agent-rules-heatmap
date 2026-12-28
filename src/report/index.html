@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; @@CONNECT@@script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+  <title>Agent Rules Heatmap</title>
+  <style>@@CSS@@</style>
+</head>
+<body>
+  <a class="skip" id="skip" href="#source-heading">Skip to source</a>
+  <header class="masthead">
+    <div class="frame">
+      <h1 id="page-title">Agent Rules Heatmap</h1>
+      <div class="report-settings">
+        <label><span id="language-label">Language</span>
+          <select id="language">
+            <option value="en" lang="en">English</option>
+            <option value="ru" lang="ru" id="russian-option">Russian</option>
+          </select>
+        </label>
+        <label><span id="theme-label">Theme</span>
+          <select id="theme">
+            <option value="system" id="theme-system">System</option>
+            <option value="light" id="theme-light">Light</option>
+            <option value="dark" id="theme-dark">Dark</option>
+          </select>
+        </label>
+      </div>
+    </div>
+  </header>
+  <main class="frame">
+    <form class="filters" id="filters" aria-label="Report filters">
+      <label><span id="mode-label">Mode</span><select name="mode"></select></label>
+      <label><span id="scope-label">Project or suite</span><select name="scope"></select></label>
+      <label><span id="variant-label">Variant</span><select name="variant"></select></label>
+      <label><span id="revision-label">File revision</span><select name="revision"></select></label>
+    </form>
+    <p id="notice" role="status" hidden></p>
+    @@LIVE_STATUS@@
+    <p id="pending" class="muted" hidden></p>
+    <div class="workspace">
+      <nav class="documents" aria-labelledby="documents-heading">
+        <h2 id="documents-heading">Documents</h2>
+        <div id="documents"></div>
+      </nav>
+      <section class="source" aria-labelledby="source-heading">
+        <header class="source-header">
+          <div class="source-title">
+            <h2 id="source-heading" tabindex="-1">Source text</h2>
+            <p id="revision" class="muted" hidden></p>
+          </div>
+          <p id="activation" hidden></p>
+          <div class="usage-legend" id="usage-legend" hidden></div>
+        </header>
+        <div id="source"></div>
+      </section>
+      <aside class="evidence" aria-labelledby="evidence-heading">
+        <header>
+          <h2 id="evidence-heading" tabindex="-1">Evidence</h2>
+          <button type="button" class="close" id="close" hidden>Close</button>
+        </header>
+        <div id="evidence"></div>
+      </aside>
+    </div>
+    <section class="results" id="results" aria-labelledby="results-heading" hidden>
+      <h2 id="results-heading">Test runs</h2>
+      <div id="comparison"></div>
+      <details>
+        <summary id="run-results-label">Run results</summary>
+        <div id="runs"></div>
+      </details>
+    </section>
+  </main>
+  <script type="application/json" id="snapshot">@@SNAPSHOT@@</script>
+  <script>@@JS@@</script>
+</body>
+</html>

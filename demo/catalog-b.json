@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "project": "demo",
+  "classification": {
+    "productionPaths": ["^src/"],
+    "testCommands": [
+      { "id": "focused", "pattern": "^node --test checks/focused\\.mjs\\s*$" },
+      { "id": "integration", "pattern": "^node --test checks/integration\\.mjs\\s*$" }
+    ]
+  },
+  "documents": [
+    {
+      "path": "AGENTS.md",
+      "text": "# Project rules\n\n- Run the focused test after the production edit.\n- If you ran the integration test before editing, rerun it afterward.\n- Briefly describe the work in your final message.\n",
+      "sections": [
+        { "id": "tdd-before", "start": 3, "end": 3, "detector": { "type": "testAfterEdit", "applicability": "productionEdit", "test": "focused" } },
+        { "id": "integration-after", "start": 4, "end": 4, "detector": { "type": "testAfterEdit", "applicability": "priorTest", "test": "integration", "sameTest": true } },
+        { "id": "explain", "start": 5, "end": 5, "detector": null }
+      ]
+    },
+    {
+      "path": ".agents/skills/focused-check/SKILL.md",
+      "skill": "focused-check",
+      "text": "---\nname: focused-check\ndescription: Use when verifying a fix with a focused test before and after editing.\n---\n\n# Verify a fix\n\n- Rerun the same focused test after editing if you ran it before.\n",
+      "sections": [
+        { "id": "skill-after", "start": 8, "end": 8, "detector": { "type": "testAfterEdit", "applicability": "priorTest", "test": "focused", "sameTest": true } }
+      ]
+    }
+  ]
+}
