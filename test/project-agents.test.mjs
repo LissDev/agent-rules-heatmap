@@ -7,8 +7,7 @@ import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import test from 'node:test';
-import { fileURLToPath } from 'node:url';
-import { registerPiReporter } from '../src/project-agents.mjs';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const cli = fileURLToPath(new URL('../src/cli.mjs', import.meta.url));
 
@@ -199,11 +198,13 @@ test('project registration changes wait for the connection write lock', async (t
   assert.ok(existsSync(hooks));
 });
 
-test('Pi receives reporting commands for its Bash tool on every platform', (t) => {
+test('Pi receives reporting commands for its Bash tool on every platform', async (t) => {
   const { project, connect } = fixture(t);
-  const { generation } = JSON.parse(connect('auto', '--client', 'pi'));
+  connect('auto', '--client', 'pi');
+  const extension = pathToFileURL(join(project, '.pi', 'extensions', 'agent-rules-heatmap.ts'));
+  const { default: register } = await import(extension.href);
   const handlers = new Map();
-  registerPiReporter({ on: (event, handler) => handlers.set(event, handler) }, project, generation);
+  register({ on: (event, handler) => handlers.set(event, handler) });
   const { message } = handlers.get('before_agent_start')({ messageType: 'user' }, {
     cwd: project, sessionManager: { getSessionId: () => 'pi-session' },
   });
